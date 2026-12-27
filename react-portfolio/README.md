@@ -6,8 +6,12 @@ A modern, responsive personal portfolio website built with React, Vite, and Tail
 
 - **Responsive Design** - Mobile-first approach with Tailwind CSS
 - **Smooth Scrolling** - Seamless navigation between sections
+- **Scroll Globe Background** - A rotating earth globe that moves to each section as you scroll
+- **Scroll Progress and Dot Navigation** - A top progress bar and side dots that jump to each section
 - **Interactive UI** - Hover effects and transitions on project cards
 - **Dither Project Cards** - Project pictures start as a black-and-white dot print and turn into colour on hover or focus
+- **Live Contact Form** - Sends messages to the owner's email through FormSubmit (no backend in this repo)
+- **Case Study Page** - A separate HTML page with a full write-up of the Qhakaza project
 - **Modern Tech Stack** - React 19, Vite 7, Tailwind CSS 4
 - **Performance Optimized** - React Compiler enabled for enhanced performance
 
@@ -15,10 +19,12 @@ A modern, responsive personal portfolio website built with React, Vite, and Tail
 
 | Section | Description |
 |---------|-------------|
-| **Home** | Hero section with welcome message and call-to-action |
+| **Home** | Hero section with a welcome message, two buttons and a preview image |
+| **Quick Stats** | Three short numbers under the hero (projects, clients, commitment) |
+| **Tech Marquee** | A scrolling row of tech names under the stats |
 | **About** | Personal bio and skill showcase (technical & soft skills) |
-| **Projects** | Grid display of portfolio projects with live links |
-| **Contact** | Contact form and social media links (GitHub, LinkedIn) |
+| **Projects** | Grid display of portfolio projects with live links, plus the Qhakaza case study |
+| **Contact** | Contact form (FormSubmit) and social media links (GitHub, LinkedIn) |
 
 ## 🛠️ Tech Stack
 
@@ -35,6 +41,9 @@ A modern, responsive personal portfolio website built with React, Vite, and Tail
 - **ESLint** ^9.36.0 - Code linting
 - **@types/react** ^19.1.16 - React TypeScript types
 - **@types/react-dom** ^19.1.9 - React DOM TypeScript types
+
+### External Services
+- **FormSubmit** (formsubmit.co) - Sends the contact form to the owner's email. No package and no API key are needed. The first submission must be confirmed by the email owner.
 
 ## 🚀 Getting Started
 
@@ -93,26 +102,35 @@ npm run lint
 react-portfolio/
 ├── index.html              # HTML entry point
 ├── package.json           # Project dependencies and scripts
-├── vite.config.js         # Vite configuration
+├── vite.config.js         # Vite configuration (includes the @ -> src alias)
 ├── eslint.config.js       # ESLint configuration
+├── public/
+│   └── case-study/
+│       └── case-study.html # Qhakaza project case study page
 ├── src/
 │   ├── main.jsx           # React entry point
-│   ├── App.jsx            # Main application component
+│   ├── App.jsx            # Main application component (wraps sections in ScrollGlobe)
 │   ├── App.css            # Global app styles
-│   ├── index.css          # Tailwind CSS imports
+│   ├── index.css          # Tailwind theme tokens, smooth scroll, marquee animation
+│   ├── lib/
+│   │   └── utils.js       # cn() class name helper
 │   ├── assets/
 │   │   ├── PortfolioWeb.png
 │   │   ├── AboutMeWeb.jpg
-│   │   └── ProjectPic.jpeg
+│   │   ├── ProjectPic.jpeg
+│   │   └── globe.jpeg     # Earth texture used by the globe
 │   └── components/
-│       ├── NavBar.jsx     # Navigation bar component
-│       ├── HeroPage.jsx   # Home/About section
-│       ├── ProjectPage.jsx# Projects grid component
+│       ├── NavBar.jsx     # Navigation bar file (not rendered in App.jsx)
+│       ├── HeroPage.jsx   # Home, stats, marquee and About sections
+│       ├── ProjectPage.jsx# Projects grid and Qhakaza case study link
 │       ├── DitherCard.jsx # Hover-to-colour project card
 │       ├── dither-card-utils/
 │       │   ├── dither.js       # Dot pattern math (Atkinson dither, brightness)
 │       │   ├── studies.js      # Fallback art when a card has no image
 │       │   └── dither-card.css # Card styles and transitions
+│       ├── ui/
+│       │   ├── landing-page.jsx # ScrollGlobe: globe motion, progress bar, dot nav
+│       │   └── globe.jsx        # The rotating Earth sphere
 │       ├── ContactPage.jsx# Contact form component
 │       └── Footer.jsx     # Footer component
 └── dist/                  # Production build output
@@ -120,26 +138,35 @@ react-portfolio/
 
 ## 🎨 Components
 
+### ScrollGlobe (`ui/landing-page.jsx`) and Globe (`ui/globe.jsx`)
+Wraps all page sections in `App.jsx`. Features:
+- A fixed rotating earth globe behind the content
+- The globe moves and resizes to a set position for each section as you scroll
+- The globe dims on the last section so the content stays readable
+- A thin progress bar at the top shows how far down the page you are
+- A vertical row of dots on the right jumps to each section
+- Scroll handling is throttled with `requestAnimationFrame`
+- Adapted from the ScrollGlobe landing page by Umair Waheed on 21st.dev (see License)
+
 ### NavBar
-Fixed navigation bar with links to all sections. Features:
-- Responsive layout (mobile-friendly)
-- Gradient accent on brand name
-- Hover effects on navigation links
+Fixed navigation bar file with links to all sections (Home, About, Projects, Contact) and a mobile menu. Note: `App.jsx` does not render `NavBar` at the moment. The section dots in `ScrollGlobe` handle navigation.
 
 ### HeroPage
-Combines the hero section and about section:
-- Eye-catching headline with gradient text
-- Profile image display
+Combines the hero, stats, marquee and about sections:
+- Headline with gradient text, two buttons (View My Work, Contact Me) and a preview image
+- Quick Stats bar with three numbers: projects, clients and commitment
+- Tech marquee that scrolls the stack list across the screen
 - About Me bio section
-- Skills showcase (HTML, TailwindCSS, React, JavaScript, Node.js/Express)
-- Soft skills (Problem Solving, Time Management, Adaptable)
+- Technical skills (HTML, CSS/TailwindCSS, JavaScript, React, Node.js, Express, REST APIs, Git/GitHub)
+- Soft skills (Problem Solving, Time Management, Adaptable, Communication, Teamwork)
 
 ### ProjectPage
 Displays projects in a responsive grid:
-- 6 projects displayed as `DitherCard` cards
+- 6 projects displayed as `DitherCard` cards in the `night` theme
 - Each card shows a title, a short meta line, a year and the project picture
 - Hover or focus turns the picture from a coarse dot print into full colour
 - Clicking a card opens the live deployment in a new tab
+- A separate Qhakaza Art Collective block with a short summary and a link to `/case-study/case-study.html`
 
 ### DitherCard
 Shows one project as a card that changes on hover or focus. It takes these props:
@@ -183,11 +210,14 @@ The card is adapted from [Dither Card by ham7a311](https://21st.dev/@ham7a311/co
 ### ContactPage
 Contact form and social links:
 - Name, Email, and Message fields
-- GitHub and LinkedIn social icons
+- The form posts to FormSubmit (`https://formsubmit.co/...`) with `target="_blank"`, so no backend runs in this repo
+- Hidden fields set the email subject and turn off the FormSubmit captcha
+- The first submission must be activated by the email owner
+- GitHub and LinkedIn social links
 - Links open in new tabs
 
 ### Footer
-Simple footer with copyright year (dynamic) and note about the site being front-end only.
+Simple footer with a dynamic copyright year and a note that the site is front-end only.
 
 ## 🌐 Live Demo
 
@@ -204,6 +234,7 @@ The portfolio is deployed and can be viewed at: [https://eclectic-boba-20376a.ne
 The `vite.config.js` includes:
 - React plugin for JSX transformation
 - Tailwind CSS plugin for utility classes
+- The `@` path alias that points to `src/` (used by `ui/globe.jsx`, `ui/landing-page.jsx` and `lib/utils.js`)
 
 ### ESLint Config
 The `eslint.config.js` includes:
@@ -228,4 +259,6 @@ This is a personal portfolio project. Feel free to explore the code and use it a
 
 This project is private and intended for personal use.
 
-The Dither Card component and its helper files in `src/components/dither-card-utils/` are adapted from work by ham7a311 and used under the MIT License.
+The Dither Card component and its helper files in `src/components/dither-card-utils/` are adapted from work by ham7a311 on 21st.dev and used under the MIT License.
+
+The ScrollGlobe and Globe components (`src/components/ui/landing-page.jsx`, `src/components/ui/globe.jsx`) are adapted from the landing page by Umair Waheed on 21st.dev and used under the MIT License.
