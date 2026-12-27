@@ -1,7 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-indigo-700: oklch(0.45 0.2 280);
+  --color-background: #0a0a0a;
+  --color-foreground: #fafafa;
+  --color-muted: #262626;
+  --color-muted-foreground: #a1a1aa;
+  --color-card: #141416;
+  --color-card-foreground: #fafafa;
+  --color-border: #2a2a2e;
+  --color-primary: #3b82f6;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #1e293b;
 }
 
 html {
@@ -11,12 +20,13 @@ html {
 body {
   font-family: system-ui, -apple-system, sans-serif;
   line-height: 1.6;
-  color: #1f2937;
+  color: var(--color-foreground);
+  background: var(--color-background);
+  overflow-x: hidden;
 }
 
-/* Add scroll margin for sections so they're visible below navbar */
 section {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 0;
 }
 
 /* Improve link defaults */
@@ -27,7 +37,7 @@ a {
 
 /* Better focus states */
 :focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 

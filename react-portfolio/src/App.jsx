@@ -1,19 +1,18 @@
 import './index.css';
-import NavBar from './components/NavBar.jsx';
 import HeroPage from './components/HeroPage.jsx';
 import ProjectsPage from './components/ProjectPage.jsx';
 import ContactPage from './components/ContactPage.jsx';
 import Footer from './components/Footer.jsx';
+import ScrollGlobe from './components/ui/landing-page.jsx';
 
 function App() {
   return (
-    <>
-      <NavBar />
+    <ScrollGlobe className="bg-gradient-to-br from-background via-muted/20 to-background">
       <HeroPage />
       <ProjectsPage />
       <ContactPage />
       <Footer />
-    </>
+    </ScrollGlobe>
   );
 }
 
