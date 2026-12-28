@@ -61,7 +61,7 @@ export function BackgroundMusic() {
           e.currentTarget.play().catch(() => {});
         }}
       />
-      <button type="button" onClick={toggleMusic} aria-pressed={isPlaying}>
+      <button className ="inline-block px-4 py-1.5 mb-4 text-sm font-medium text-blue-300 bg-primary/10 border border-primary/20 rounded-full" type="button" onClick={toggleMusic} aria-pressed={isPlaying}>
         {isPlaying ? "Pause Music" : "Play Music"}
       </button>
     </>
