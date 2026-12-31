@@ -1,6 +1,35 @@
-import React from "react";
+import React, { useState } from "react";
+
+const FORM_ENDPOINT = "https://formspree.io/f/xoewbkvw";
 
 function ContactPage() {
+  const [status, setStatus] = useState("idle");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus("sending");
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) {
+        throw new Error("Request failed");
+      }
+      setStatus("sent");
+      form.reset();
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
+    }
+  };
+
   return (
     <section
       id="contact"
@@ -12,14 +41,8 @@ function ContactPage() {
             Contact Me
           </span>
         </h2>
-        <form
-          className="flex flex-col gap-4"
-          action="https://formsubmit.co/tdamonze0@gmail.com"
-          method="POST"
-          target="_blank"
-        >
+        <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
           <input type="hidden" name="_subject" value="New Portfolio Contact Form Submission" />
-          <input type="hidden" name="_captcha" value="false" />
           <div>
             <label className="block font-semibold text-blue-300 mb-1">Name</label>
             <input
@@ -52,13 +75,22 @@ function ContactPage() {
           </div>
           <button
             type="submit"
-            className="bg-primary text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-blue-500 transition shadow-lg shadow-primary/20"
+            disabled={status === "sending"}
+            className="bg-primary text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-blue-500 transition shadow-lg shadow-primary/20 disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            Send Message
+            {status === "sending" ? "Sending..." : "Send Message"}
           </button>
-          <p className="text-xs text-muted-foreground/70 -mt-2">
-            Click to send. First submission activates the email.
-          </p>
+          {status === "sent" && (
+            <p className="text-sm text-green-400 text-center">
+              Thanks! Your message was sent. I will reply soon.
+            </p>
+          )}
+          {status === "error" && (
+            <p className="text-sm text-red-400 text-center">
+              Something went wrong. Please try again, or use the links
+              below.
+            </p>
+          )}
         </form>
 
         <div className="mt-8 md:mt-10 text-muted-foreground text-center">
