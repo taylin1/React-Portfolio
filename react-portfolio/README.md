@@ -10,7 +10,7 @@ A modern, responsive personal portfolio website built with React, Vite, and Tail
 - **Scroll Progress and Dot Navigation** - A top progress bar and side dots that jump to each section
 - **Interactive UI** - Hover effects and transitions on project cards
 - **Dither Project Cards** - Project pictures start as a black-and-white dot print and turn into colour on hover or focus
-- **Live Contact Form** - Sends messages to the owner's email through FormSubmit (no backend in this repo)
+- **Live Contact Form** - Sends messages to the owner's email through Formspree with a POST request and a JSON response (no backend in this repo)
 - **Case Study Page** - A separate HTML page with a full write-up of the Qhakaza project
 - **Modern Tech Stack** - React 19, Vite 7, Tailwind CSS 4
 - **Performance Optimized** - React Compiler enabled for enhanced performance
@@ -24,7 +24,7 @@ A modern, responsive personal portfolio website built with React, Vite, and Tail
 | **Tech Marquee** | A scrolling row of tech names under the stats |
 | **About** | Personal bio and skill showcase (technical & soft skills) |
 | **Projects** | Grid display of portfolio projects with live links, plus the Qhakaza case study |
-| **Contact** | Contact form (FormSubmit) and social media links (GitHub, LinkedIn) |
+| **Contact** | Contact form (Formspree) and social media links (GitHub, LinkedIn) |
 
 ## 🛠️ Tech Stack
 
@@ -43,7 +43,7 @@ A modern, responsive personal portfolio website built with React, Vite, and Tail
 - **@types/react-dom** ^19.1.9 - React DOM TypeScript types
 
 ### External Services
-- **FormSubmit** (formsubmit.co) - Sends the contact form to the owner's email. No package and no API key are needed. The first submission must be confirmed by the email owner.
+- **Formspree** (formspree.io) - Sends the contact form to the owner's email. No package and no API key are needed in this repo. The form endpoint is `https://formspree.io/f/xoewbkvw`.
 
 ## 🚀 Getting Started
 
@@ -210,9 +210,12 @@ The card is adapted from [Dither Card by ham7a311](https://21st.dev/@ham7a311/co
 ### ContactPage
 Contact form and social links:
 - Name, Email, and Message fields
-- The form posts to FormSubmit (`https://formsubmit.co/...`) with `target="_blank"`, so no backend runs in this repo
-- Hidden fields set the email subject and turn off the FormSubmit captcha
-- The first submission must be activated by the email owner
+- The form sends a POST request to Formspree (`https://formspree.io/f/xoewbkvw`) with the `Accept: application/json` and `Content-Type: application/json` headers, so no backend runs in this repo
+- The request body holds the name, email, and message fields as JSON
+- A hidden `_subject` field sets the email subject
+- The button shows "Sending..." and is disabled while the request is in flight
+- A green message shows when the message is sent, and the form resets
+- A red message shows when the request fails
 - GitHub and LinkedIn social links
 - Links open in new tabs
 
